@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { tripController } from '../../container';
 import { requireAuth } from '../../middleware/auth.middleware';
 import { validateBody } from '../../middleware/validation.middleware';
-import { createTrip, deleteTrip, getTrip, listTrips, updateTrip } from './trip.controller';
 
 const tripFields = z.object({
   title: z.string().trim().min(2),
@@ -19,6 +19,8 @@ const createSchema = tripFields.refine((t) => t.endDate >= t.startDate, {
 
 export const tripRoutes = Router();
 tripRoutes.use(requireAuth);
-tripRoutes.route('/').post(validateBody(createSchema), createTrip).get(listTrips);
-// Phase 3: '/weather' route এখানে, '/:id' এর আগে বসবে
-tripRoutes.route('/:id').get(getTrip).put(validateBody(tripFields.partial()), updateTrip).delete(deleteTrip);
+tripRoutes.route('/').post(validateBody(createSchema), tripController.create).get(tripController.list);
+tripRoutes.route('/:id')
+  .get(tripController.get)
+  .put(validateBody(tripFields.partial()), tripController.update)
+  .delete(tripController.delete);
