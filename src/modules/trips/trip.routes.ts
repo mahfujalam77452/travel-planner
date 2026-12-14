@@ -25,6 +25,6 @@ tripRoutes.get('/weather', weatherController.get);
 
 tripRoutes.route('/:id')
   .get(tripController.get)
-  .put(validateBody(tripFields.partial()), tripController.update)
+  .patch(validateBody(tripFields.partial()), tripController.update)
   .delete(tripController.delete);
 tripRoutes.get('/:id/summary', budgetController.getSummary);

@@ -22,7 +22,13 @@ const authLimiter = rateLimit({ ...limiterOptions, windowMs: 15 * 60 * 1000, lim
 
 export const app = express();
 
-app.use(pinoHttp({ logger }));
+app.use(pinoHttp({
+  logger,
+  serializers: {
+    req: (req) => ({ method: req.method, url: req.url }),
+    res: (res) => ({ statusCode: res.statusCode }),
+  },
+}));
 
 // Swagger UI needs inline scripts, so it is mounted before helmet applies its strict CSP
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));

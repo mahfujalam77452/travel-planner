@@ -60,8 +60,8 @@ export const openApiSpec = {
     },
     '/api/users/me': {
       get: { tags: ['Users'], summary: 'Get my profile', security: bearer, responses: { 200: ok('Profile'), 401: std[401] } },
-      put: {
-        tags: ['Users'], summary: 'Update my name', security: bearer,
+      patch: {
+        tags: ['Users'], summary: 'Partially update my profile', security: bearer,
         requestBody: body({ type: 'object', required: ['name'], properties: { name: { type: 'string' } } }),
         responses: { 200: ok('Updated profile'), 400: std[400], 401: std[401] },
       },
@@ -88,8 +88,8 @@ export const openApiSpec = {
     },
     '/api/trips/{id}': {
       get: { tags: ['Trips'], summary: 'Get a trip', security: bearer, parameters: [idParam], responses: { 200: ok('Trip'), 401: std[401], 404: std[404] } },
-      put: {
-        tags: ['Trips'], summary: 'Update a trip', security: bearer, parameters: [idParam], requestBody: body(tripUpdate),
+      patch: {
+        tags: ['Trips'], summary: 'Partially update a trip', security: bearer, parameters: [idParam], requestBody: body(tripUpdate),
         responses: { 200: ok('Updated trip'), 400: std[400], 401: std[401], 404: std[404] },
       },
       delete: { tags: ['Trips'], summary: 'Delete a trip', security: bearer, parameters: [idParam], responses: { 204: ok('Deleted'), 401: std[401], 404: std[404] } },

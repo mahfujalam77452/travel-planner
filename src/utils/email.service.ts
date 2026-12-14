@@ -17,7 +17,7 @@ export class SmtpEmailService implements EmailService {
 
     console.log('Email Simulation');
     console.log({ to, subject, text });
-    
+
     await this.transporter.sendMail({ from: env.smtp.from, to, subject, text });
   }
 }

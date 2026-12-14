@@ -7,4 +7,4 @@ import { validateBody } from '../../middleware/validation.middleware';
 export const userRoutes = Router();
 userRoutes.use(requireAuth);
 userRoutes.get('/me', userController.getProfile);
-userRoutes.put('/me', validateBody(z.object({ name: z.string().trim().min(2) })), userController.updateProfile);
+userRoutes.patch('/me', validateBody(z.object({ name: z.string().trim().min(2) })), userController.updateProfile);
