@@ -15,6 +15,9 @@ import { ItineraryService } from './modules/itinerary/itinerary.service';
 import { ExpenseController } from './modules/expenses/expense.controller';
 import { ExpenseRepository } from './modules/expenses/expense.repository';
 import { ExpenseService } from './modules/expenses/expense.service';
+import { BudgetController } from './modules/trips/budget.controller';
+import { BudgetService } from './modules/trips/budget.service';
+
 
 const userRepository = new UserRepository();
 const tripService = new TripService(new TripRepository());
@@ -31,4 +34,7 @@ export const itineraryController = new ItineraryController(
 );
 export const expenseController = new ExpenseController(
   new ExpenseService(new ExpenseRepository(), tripService),
+);
+export const budgetController = new BudgetController(
+  new BudgetService(tripService, new ItineraryRepository(), new ExpenseRepository()),
 );

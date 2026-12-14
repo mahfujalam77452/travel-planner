@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { tripController } from '../../container';
+import { budgetController, tripController} from '../../container';
 import { requireAuth } from '../../middleware/auth.middleware';
 import { validateBody } from '../../middleware/validation.middleware';
 
@@ -24,3 +24,4 @@ tripRoutes.route('/:id')
   .get(tripController.get)
   .put(validateBody(tripFields.partial()), tripController.update)
   .delete(tripController.delete);
+tripRoutes.get('/:id/summary', budgetController.getSummary);
