@@ -17,6 +17,11 @@ import { ExpenseRepository } from './modules/expenses/expense.repository';
 import { ExpenseService } from './modules/expenses/expense.service';
 import { BudgetController } from './modules/trips/budget.controller';
 import { BudgetService } from './modules/trips/budget.service';
+import { OpenMeteoAdapter } from './patterns/adapters/open-meteo.adapter';
+import { WeatherController } from './modules/weather/weather.controller';
+import { WeatherService } from './modules/weather/weather.service';
+
+
 
 
 const userRepository = new UserRepository();
@@ -38,3 +43,5 @@ export const expenseController = new ExpenseController(
 export const budgetController = new BudgetController(
   new BudgetService(tripService, new ItineraryRepository(), new ExpenseRepository()),
 );
+
+export const weatherController = new WeatherController(new WeatherService(new OpenMeteoAdapter()));

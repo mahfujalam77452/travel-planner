@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { budgetController, tripController} from '../../container';
+import { budgetController, tripController, weatherController } from '../../container';
 import { requireAuth } from '../../middleware/auth.middleware';
 import { validateBody } from '../../middleware/validation.middleware';
 
@@ -20,6 +20,9 @@ const createSchema = tripFields.refine((t) => t.endDate >= t.startDate, {
 export const tripRoutes = Router();
 tripRoutes.use(requireAuth);
 tripRoutes.route('/').post(validateBody(createSchema), tripController.create).get(tripController.list);
+
+tripRoutes.get('/weather', weatherController.get);
+
 tripRoutes.route('/:id')
   .get(tripController.get)
   .put(validateBody(tripFields.partial()), tripController.update)
