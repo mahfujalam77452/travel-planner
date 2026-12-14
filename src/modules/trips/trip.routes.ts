@@ -16,6 +16,9 @@ const createSchema = tripFields.refine((t) => t.endDate >= t.startDate, {
   message: 'endDate cannot be before startDate',
   path: ['endDate'],
 });
+const updateSchema = tripFields.partial().refine((t) => Object.keys(t).length > 0, {
+  message: 'At least one field must be provided',
+});
 
 export const tripRoutes = Router();
 tripRoutes.use(requireAuth);
@@ -25,6 +28,6 @@ tripRoutes.get('/weather', weatherController.get);
 
 tripRoutes.route('/:id')
   .get(tripController.get)
-  .patch(validateBody(tripFields.partial()), tripController.update)
+  .patch(validateBody(updateSchema), tripController.update)
   .delete(tripController.delete);
 tripRoutes.get('/:id/summary', budgetController.getSummary);

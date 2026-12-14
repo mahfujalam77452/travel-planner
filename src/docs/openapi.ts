@@ -23,7 +23,7 @@ const tripInput = {
     travelers: { type: 'integer', example: 1 },
   },
 };
-const tripUpdate = { type: 'object', properties: tripInput.properties };
+const tripUpdate = { type: 'object', minProperties: 1, properties: tripInput.properties };
 
 export const openApiSpec = {
   openapi: '3.0.3',
@@ -72,7 +72,7 @@ export const openApiSpec = {
     '/api/trips': {
       post: {
         tags: ['Trips'], summary: 'Create a trip', security: bearer, requestBody: body(tripInput),
-        responses: { 201: ok('Trip created'), 400: std[400], 401: std[401] },
+        responses: { 201: ok('Trip created'), 400: std[400], 401: std[401], 409: ok('Trip dates overlap with an existing trip') },
       },
       get: { tags: ['Trips'], summary: 'List my trips', security: bearer, responses: { 200: ok('Trips'), 401: std[401] } },
     },
@@ -90,7 +90,13 @@ export const openApiSpec = {
       get: { tags: ['Trips'], summary: 'Get a trip', security: bearer, parameters: [idParam], responses: { 200: ok('Trip'), 401: std[401], 404: std[404] } },
       patch: {
         tags: ['Trips'], summary: 'Partially update a trip', security: bearer, parameters: [idParam], requestBody: body(tripUpdate),
-        responses: { 200: ok('Updated trip'), 400: std[400], 401: std[401], 404: std[404] },
+        responses: {
+          200: ok('Updated trip'),
+          400: ok('Invalid request, empty patch, or update would exclude existing expenses or itinerary activities'),
+          401: std[401],
+          404: std[404],
+          409: ok('Trip dates overlap with another trip'),
+        },
       },
       delete: { tags: ['Trips'], summary: 'Delete a trip', security: bearer, parameters: [idParam], responses: { 204: ok('Deleted'), 401: std[401], 404: std[404] } },
     },
@@ -134,11 +140,11 @@ export const openApiSpec = {
             category: { type: 'string', enum: ['accommodation', 'transport', 'food', 'activity'] },
             title: { type: 'string', example: 'Bus ticket' },
             amount: { type: 'number', example: 1200 },
-            spentOn: { type: 'string', format: 'date', example: '2026-12-20' },
+            spentOn: { type: 'string', format: 'date', example: '2026-12-20', description: 'Must fall within the trip dates.' },
             details: { type: 'object', example: { from: 'Dhaka', to: "Cox's Bazar" } },
           },
         }),
-        responses: { 201: ok('Expense added'), 400: std[400], 401: std[401], 404: std[404] },
+        responses: { 201: ok('Expense added'), 400: ok('Invalid expense or spentOn is outside the trip dates'), 401: std[401], 404: std[404] },
       },
       get: { tags: ['Expenses'], summary: 'List expenses', security: bearer, parameters: [idParam], responses: { 200: ok('Expenses'), 401: std[401], 404: std[404] } },
     },

@@ -45,6 +45,14 @@ describe('ExpenseService', () => {
     expect(repo.create).toHaveBeenCalledTimes(1);
   });
 
+  it('rejects an expense dated outside the trip', async () => {
+    const { repo, service } = setup();
+
+    await expect(service.add(1, 1, { ...base, spentOn: '2026-12-25', category: 'food' }))
+      .rejects.toMatchObject({ status: 400, message: 'Expense date must be within the trip dates' });
+    expect(repo.create).not.toHaveBeenCalled();
+  });
+
   it('does not add an expense to a trip the user does not own', async () => {
     const { repo, trips, service } = setup();
     trips.getOwned.mockRejectedValue(new Error('Trip not found'));
