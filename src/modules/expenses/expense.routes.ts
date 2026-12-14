@@ -9,6 +9,7 @@ const schema = z.object({
   title: z.string().trim().min(2),
   amount: z.number().positive(),
   spentOn: z.string().date(),
+  details: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const expenseRoutes = Router({ mergeParams: true });
