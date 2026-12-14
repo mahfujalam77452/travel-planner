@@ -20,12 +20,20 @@ import { BudgetService } from './modules/trips/budget.service';
 import { OpenMeteoAdapter } from './patterns/adapters/open-meteo.adapter';
 import { WeatherController } from './modules/weather/weather.controller';
 import { WeatherService } from './modules/weather/weather.service';
+import { ActivityLogRepository } from './modules/trips/activity-log.repository';
+import { TripEventPublisher } from './patterns/observers/trip-events';
+import { ActivityLogObserver, ConfirmationEmailObserver } from './patterns/observers/trip-observers';
+import { SmtpEmailService } from './utils/email.service';
 
 
 
 
 const userRepository = new UserRepository();
-const tripService = new TripService(new TripRepository());
+const tripEvents = new TripEventPublisher();
+tripEvents.subscribe(new ActivityLogObserver(new ActivityLogRepository()));
+tripEvents.subscribe(new ConfirmationEmailObserver(userRepository, new SmtpEmailService()));
+
+const tripService = new TripService(new TripRepository(), tripEvents);
 
 export const authController = new AuthController(new AuthService(userRepository));
 export const userController = new UserController(new UserService(userRepository));

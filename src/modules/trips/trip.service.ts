@@ -1,11 +1,14 @@
 import { AppError } from '../../utils/app-error';
 import { ITripRepository, TripData } from './trip.repository';
+import { TripEventPublisher } from '../../patterns/observers/trip-events';
 
 export class TripService {
-  constructor(private trips: ITripRepository) {}
+  constructor(private trips: ITripRepository, private events: TripEventPublisher) {}
 
-  create(userId: number, data: TripData) {
-    return this.trips.create(userId, data);
+  async create(userId: number, data: TripData) {
+    const trip = await this.trips.create(userId, data);
+    void this.events.tripCreated(trip); 
+    return trip;
   }
   list(userId: number) {
     return this.trips.findAllByUser(userId);

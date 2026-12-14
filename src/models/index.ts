@@ -4,7 +4,7 @@ import { Trip } from './trip.model';
 import { TripDestination } from './trip-destination.model';
 import { ItineraryItem } from './itinerary-item.model';
 import { Expense } from './expense.model';
-
+export { ActivityLog } from './activity-log.model';
 // User - Trip
 User.hasMany(Trip, {
   foreignKey: 'userId',
