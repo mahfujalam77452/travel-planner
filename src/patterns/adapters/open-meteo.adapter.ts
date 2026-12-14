@@ -1,5 +1,6 @@
 import { AppError } from '../../utils/app-error';
 import { WeatherData, WeatherProvider } from './weather-provider';
+import { logger } from '../../utils/logger';
 
 export class OpenMeteoAdapter implements WeatherProvider {
   private baseUrl = 'https://api.open-meteo.com/v1/forecast';
@@ -35,7 +36,7 @@ export class OpenMeteoAdapter implements WeatherProvider {
         })),
       };
     } catch (error) {
-      console.error(error);
+      logger.error({ err: error });
       throw new AppError(502, 'Weather service is unavailable');
     }
   }

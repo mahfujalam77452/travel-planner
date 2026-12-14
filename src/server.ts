@@ -2,14 +2,15 @@ import { app } from './app';
 import { sequelize } from './config/database';
 import { env } from './config/environment';
 import './models';
+import { logger } from './utils/logger';
 
 async function start() {
   await sequelize.authenticate();
-  await sequelize.sync(); // শুধু development এর জন্য: না থাকা table তৈরি করে
-  app.listen(env.port, () => console.log(`Server running on http://localhost:${env.port}`));
+  await sequelize.sync(); // development only: creates missing tables
+  app.listen(env.port, () => logger.info(`Server running on http://localhost:${env.port}`));
 }
 
 start().catch((error) => {
-  console.error('Failed to start:', error);
+  logger.fatal({ err: error }, 'Failed to start');
   process.exit(1);
 });
