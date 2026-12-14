@@ -18,4 +18,5 @@ export const env = {
     pass: required('SMTP_PASS'),
     from: required('MAIL_FROM'),
   },
+  corsOrigin: process.env.CORS_ORIGIN || '*',
 };
